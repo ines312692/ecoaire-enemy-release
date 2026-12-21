@@ -98,7 +98,7 @@ The tests compare the extracted data with numbers printed in the papers:
 
 ## Use of AI tools
 
-Claude (Anthropic) was used throughout this project: to search for candidate papers, to extract and structure passages and values, to write the code and the tests, and to draft the text of the application and this README. Extracted values are tied to a location in the paper and, where the paper allows it, checked by the automated tests described above.
+This project was made with the assistance of Claude (Anthropic).
 
 ## Licence
 
