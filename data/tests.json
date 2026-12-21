@@ -1,8 +1,8 @@
 {
   "verdicts": {
-    "supports": { "label": "Supports", "rule": "A significant difference in the direction the claim predicts." },
-    "neutral": { "label": "Neutral", "rule": "No significant difference was found. This is not proof that none exists." },
-    "contradicts": { "label": "Contradicts", "rule": "A significant difference in the opposite direction." }
+    "supports": { "label": "Supports", "rule": "significant, as the claim predicts" },
+    "neutral": { "label": "Neutral", "rule": "no significant difference" },
+    "contradicts": { "label": "Contradicts", "rule": "significant, in the opposite direction" }
   },
   "facets": {
     "claim": { "kind": "meaning", "label": "Claim under test" },
@@ -159,7 +159,7 @@
       "id": "huang-interaction",
       "study": "huang",
       "figure": "total",
-      "name": "Best growth is snail-free",
+      "name": "Best growth, no snails",
       "outcomes": [{ "verdict": "supports", "n": 1 }],
       "conditional": true,
       "facets": { "claim": "performance", "baseline": "no-enemy", "enemies": "resident-enemy", "metric": "biomass", "unit": "pail", "design": "experiment" },

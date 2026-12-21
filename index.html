@@ -6,34 +6,25 @@
   <title>Enemy release in fresh water: one hypothesis, three studies</title>
   <meta name="description" content="An interactive comparison of how three freshwater studies interpret, measure and test the enemy release hypothesis.">
   <meta name="author" content="Ines Tmimi">
-  <meta name="theme-color" content="#2b3c46">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script type="module" src="src/main.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <div class="strip">
-    <div class="wrap">
-      <span>EcoAIRE screening task, Ref. 44/2026</span>
-      <span>Ines Tmimi</span>
-      <a href="https://github.com/ines312692/ecoaire-enemy-release">Code and data on GitHub</a>
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="wrap">
-      <a class="wordmark" href="#evidence">Enemy release <span>in fresh water</span></a>
+      <a class="wordmark" href="#evidence">Enemy release in fresh water</a>
       <nav aria-label="Views">
         <a href="#evidence">Evidence map</a>
-        <a href="#compare">Studies compared</a>
-        <a href="#data">Inside the data</a>
+        <a href="#compare">Studies</a>
+        <a href="#data">Data</a>
         <a href="#meaning">Measurement or meaning</a>
-        <a href="#background">Hypothesis</a>
-        <a href="#sources">Sources and method</a>
+        <a href="#about">About</a>
       </nav>
     </div>
   </header>
@@ -44,14 +35,12 @@
 
     <section id="evidence" class="view" aria-labelledby="evidence-title">
       <div class="evidence-layout" id="evidence-layout">
-        <div class="band">
-          <div class="wrap">
-            <div class="band-head">
-              <h1 id="evidence-title" tabindex="-1">Three studies of enemy release test four different claims</h1>
-              <p id="finding" aria-live="polite">The clearest support is for enemies being left behind. Whether that makes an invader do better is far less certain, and no study here measures whether it helps the species invade.</p>
-            </div>
-            <div id="map-view"></div>
+        <div class="wrap">
+          <div class="view-head">
+            <h1 id="evidence-title" tabindex="-1">Three studies of enemy release test four different claims</h1>
+            <p id="finding" aria-live="polite">The clearest support is for enemies being left behind. Whether that helps an invader grow is far less certain, and no study here measures whether it helps the species invade.</p>
           </div>
+          <div id="map-view"></div>
         </div>
         <aside class="side-panel" id="side-panel" aria-label="Selected test" inert></aside>
       </div>
@@ -61,7 +50,7 @@
       <div class="wrap">
         <div class="view-head">
           <h1 id="compare-title" tabindex="-1">The three studies compared</h1>
-          <p>The same four questions put to each paper. Open a row to read the full answers and to reach the passages, figures and tables behind them.</p>
+          <p>Four questions put to each paper. Open a row for the full answers and their sources.</p>
         </div>
         <div id="compare-view"></div>
       </div>
@@ -107,26 +96,18 @@
       </div>
     </section>
 
-    <section id="background" class="view" aria-labelledby="background-title" hidden>
+    <section id="about" class="view" aria-labelledby="about-title" hidden>
       <div class="wrap">
         <div class="view-head">
-          <h1 id="background-title" tabindex="-1">One sentence, several claims</h1>
-          <p>What the hypothesis says, what experts have made of it, and why these three studies were chosen.</p>
+          <h1 id="about-title" tabindex="-1">About the hypothesis and the method</h1>
         </div>
         <div id="background-view"></div>
-      </div>
-    </section>
 
-    <section id="sources" class="view" aria-labelledby="sources-title" hidden>
-      <div class="wrap">
-        <div class="view-head">
-          <h1 id="sources-title" tabindex="-1">Sources and method</h1>
-        </div>
-        <div id="sources-view"></div>
+        <h2>Method</h2>
         <div class="columns">
           <div class="block">
             <h3>How verdicts were assigned</h3>
-            <p>Verdicts follow the reported statistics, not the authors’ conclusions. A significant difference in the predicted direction supports the claim, one in the opposite direction contradicts it, and anything else is neutral. The authors’ own reading is shown under Evidence in the comparison of the studies, so that the two can be compared.</p>
+            <p>Verdicts follow the reported statistics, not the authors’ conclusions. A significant difference in the predicted direction supports the claim, one in the opposite direction contradicts it, and anything else is neutral. Neutral means that no difference was shown, not that none exists. The authors’ own reading is shown under Evidence in the Studies view, so that the two can be compared.</p>
             <p>Symbols are not votes. The seven comparisons in the amphipod study share the same invader and the same rivers.</p>
           </div>
           <div class="block">
@@ -138,15 +119,18 @@
             </ul>
           </div>
         </div>
-        <p class="files">Data files: <a href="data/hypothesis.json">hypothesis</a>, <a href="data/studies.json">studies and sources</a>, <a href="data/tests.json">tests</a>, <a href="data/figures.json">figure values</a>, <a href="data/hi-knowledge-freshwater.csv">freshwater rows of the Hi Knowledge sheet</a>.</p>
+
+        <h2>Studies used</h2>
+        <div id="sources-view"></div>
+        <p>Data files: <a href="data/hypothesis.json">hypothesis</a>, <a href="data/studies.json">studies and sources</a>, <a href="data/tests.json">tests</a>, <a href="data/figures.json">figure values</a>, <a href="data/hi-knowledge-freshwater.csv">freshwater rows of the Hi Knowledge sheet</a>.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <a id="next-view" href="#compare"></a>
-      <p>Candidate submission for EcoAIRE, Ref. 44/2026. Not an official TIB publication.</p>
+      <p>Ines Tmimi. Candidate submission for EcoAIRE, Ref. 44/2026. Not an official TIB publication.</p>
+      <a href="https://github.com/ines312692/ecoaire-enemy-release">Code and data on GitHub</a>
     </div>
   </footer>
 </body>

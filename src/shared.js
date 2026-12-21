@@ -67,14 +67,3 @@ export function sourceLinks(ids, { sources, studyById }) {
 export function showOnMap(testId, onShowTest) {
   return h('button', { type: 'button', class: 'button', onclick: () => onShowTest(testId) }, 'Show this test on the map');
 }
-
-const ICONS = {
-  sheath: ['M5 20C15 7 36 7 47 20C36 33 15 33 5 20Z', 'M47 20L59 11V29Z', 'M23 11.5C27 17 27 23 23 28.5', 'M14 17.5v.01'],
-  galipaud: ['M9 21C12 8 34 3 46 12C54 18 55 27 49 34C47 26 41 21 33 20C25 19 17 23 9 21Z', 'M20 11.5L23 20M29 8.5L31 20M39 9L38 22M47 13L44 26', 'M22 21L19 32M28 20.5L27 33M34 21L36 33', 'M9 21L1 15M9 21L1 23'],
-  huang: ['M32 38V5', 'M32 15C26 15 21 11 19 5M32 15C38 15 43 11 45 5', 'M32 24C25 24 19 20 16 13M32 24C39 24 45 20 48 13', 'M32 33C25 33 19 30 15 24M32 33C39 33 45 30 49 24'],
-};
-
-/** Line drawing of the invader: a fish, an amphipod or a water plant. */
-export function studyIcon(id) {
-  return s('svg', { class: 'study-icon', viewBox: '0 0 62 40', 'aria-hidden': 'true' }, ICONS[id].map((d) => s('path', { d })));
-}

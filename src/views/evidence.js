@@ -1,12 +1,12 @@
 import { RELATIONS } from '../comparison.js';
 import { h, s } from '../dom.js';
 import { compareTests } from '../logic.js';
-import { pips, resultInWords, studyIcon, verdictIcon } from '../shared.js';
+import { pips, resultInWords, verdictIcon } from '../shared.js';
 import { pairPanel, testPanel } from './side-panel.js';
 
 /**
- * The chain of claims, with one line per study. The line is solid where the
- * study has a test and dashed from its last test to the untested final claim.
+ * Studies in rows, the chain of claims in columns, and each test in the cell of
+ * the claim it addresses. Empty cells stay visible, because they are a finding.
  *
  * All interaction goes through one state object:
  *   claim    the definition the reader has picked, or null
@@ -25,8 +25,8 @@ export function renderEvidence(root, data, { onShowData }) {
   const cells = [];
 
   const status = h('p', { class: 'map-status', 'aria-live': 'polite' });
-  const compareButton = h('button', { type: 'button', class: 'button button-on-dark', onclick: () => (state.picking ? cancelCompare() : startCompare(null)) });
-  const resetButton = h('button', { type: 'button', class: 'button button-on-dark', onclick: () => pickClaim(null) }, 'Show all claims');
+  const compareButton = h('button', { type: 'button', class: 'button', onclick: () => (state.picking ? cancelCompare() : startCompare(null)) });
+  const resetButton = h('button', { type: 'button', class: 'button', onclick: () => pickClaim(null) }, 'Show all claims');
   const link = s('svg', { class: 'pair-link', 'aria-hidden': 'true' });
   const linkLabel = h('span', { class: 'pair-label', 'aria-hidden': 'true', hidden: true });
 
@@ -101,7 +101,7 @@ export function renderEvidence(root, data, { onShowData }) {
     resetButton.hidden = !claim;
     compareButton.textContent = picking ? 'Cancel' : 'Compare two tests';
     if (picking) status.textContent = a ? `“${data.testById[a].name}” selected. Now select a second test.` : 'Select the first test on the map.';
-    else status.textContent = 'What does enemy release mean? Pick a claim, or select a test to read it.';
+    else status.textContent = 'Select a claim to see what the studies found, or a test to read it.';
     root.classList.toggle('is-picking', picking);
     root.classList.toggle('has-pair', Boolean(b));
 
@@ -148,19 +148,16 @@ export function renderEvidence(root, data, { onShowData }) {
 
   function studyRow(study) {
     const testsOf = (claim) => data.tests.filter((test) => test.study === study.id && test.facets.claim === claim.id);
-    const tested = claims.map((claim) => testsOf(claim).length > 0);
-    const first = tested.indexOf(true);
-    const last = tested.lastIndexOf(true);
     return h('tr', {},
-      h('th', { scope: 'row' }, studyIcon(study.id),
+      h('th', { scope: 'row' },
         h('span', { class: 'study-name' }, study.label),
         h('span', { class: 'study-system' }, `${study.system}, ${study.place}`)),
       claims.map((claim, index) => {
+        const tests = testsOf(claim);
         const isGoal = index === claims.length - 1;
-        const track = index < first ? 'none' : index < last ? 'solid' : isGoal ? 'end' : 'dashed';
-        return claimCell('td', claim, { class: `track-${track}${tested[index] ? ' is-tested' : ''}` },
+        return claimCell('td', claim, { class: tests.length || isGoal ? null : 'is-empty' },
           h('span', { class: 'cell-claim' }, `${claim.step}. ${claim.short}`),
-          tested[index] ? testsOf(claim).map(testButton) : h('span', { class: 'not-tested' }, isGoal ? 'Not measured' : 'Not tested'));
+          tests.length ? tests.map(testButton) : h('span', { class: 'not-tested' }, isGoal ? 'Not measured' : 'Not tested'));
       }));
   }
 

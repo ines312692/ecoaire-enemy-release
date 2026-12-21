@@ -1,5 +1,4 @@
 import { h } from '../dom.js';
-import { studyIcon } from '../shared.js';
 import { renderGalipaud } from './figure-galipaud.js';
 import { renderHuang } from './figure-huang.js';
 import { renderSheath } from './figure-sheath.js';
@@ -28,7 +27,7 @@ export function renderFigures(root, data, { onShowTest }) {
     const tab = h('button', {
       type: 'button', role: 'tab', id: `tab-${figure.study}`, 'aria-controls': panel.id,
       onclick: () => select(figure.study), onkeydown: moveWithArrows,
-    }, studyIcon(figure.study), h('span', {}, h('strong', {}, figure.title), h('span', {}, label)));
+    }, h('strong', {}, figure.title), label);
     return { id: figure.study, tab, panel, show };
   });
 

@@ -1,5 +1,5 @@
 import { h, withNames } from '../dom.js';
-import { sourceLinks, studyIcon } from '../shared.js';
+import { sourceLinks } from '../shared.js';
 
 const PARTS = [
   ['H', 'Hypothesis', 'What does the study claim?'],
@@ -15,7 +15,7 @@ export function renderCompare(root, data) {
       letter === 'E' && h('p', {}, h('strong', {}, 'Authors’ own reading. '), study.authorView),
       sourceLinks(study.hoce[letter].src, data)));
     const toggle = h('button', { type: 'button', class: 'row-toggle', 'aria-expanded': 'false', onclick: () => open(toggle.getAttribute('aria-expanded') === 'false') },
-      h('span', { class: 'letter' }, letter), h('span', {}, name, h('span', { class: 'question' }, question)));
+      h('span', {}, name, h('span', { class: 'question' }, question)));
 
     function open(isOpen) {
       toggle.setAttribute('aria-expanded', String(isOpen));
@@ -40,7 +40,7 @@ export function renderCompare(root, data) {
     h('table', { class: 'matrix' },
       h('caption', { class: 'visually-hidden' }, 'Hypothesis, operationalization, context and evidence in the three studies'),
       h('thead', {}, h('tr', {}, h('td', {}), data.studies.map((study) =>
-        h('th', { scope: 'col' }, studyIcon(study.id), h('span', { class: 'study-name' }, study.label),
+        h('th', { scope: 'col' }, h('span', { class: 'study-name' }, study.label),
           h('span', { class: 'study-system' }, `${study.system}, ${study.place}`))))),
       h('tbody', {}, rows.map((row) => row.node))));
 }

@@ -15,6 +15,6 @@ export function renderMeaning(root, data, { onPickOnMap }) {
     h('div', { class: 'presets' }, h('span', {}, 'Examples'), examples),
     result,
     h('div', { class: 'panel-actions' },
-      h('button', { type: 'button', class: 'button button-primary', onclick: onPickOnMap }, 'Pick your own pair on the map')));
+      h('button', { type: 'button', class: 'button', onclick: onPickOnMap }, 'Pick your own pair on the map')));
   choose(pairs[0]);
 }

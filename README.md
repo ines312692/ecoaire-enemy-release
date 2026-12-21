@@ -4,7 +4,7 @@ An interactive comparison of how three freshwater studies interpret, measure and
 
 **Application:** https://ines312692.github.io/ecoaire-enemy-release/
 
-![Evidence map: the tests of three studies placed on a chain of five claims](docs/screenshots/evidence-map.png)
+![Evidence map: the tests of three studies placed on a chain of five claims, with a symbol for each verdict](docs/screenshots/evidence-map.png)
 
 ## The question
 
@@ -24,8 +24,8 @@ The enemy release hypothesis says that the absence of enemies in the exotic rang
 - **Read a test.** Select any of ten tests. A panel opens beside the map with its hypothesis, operationalization, context and evidence, each linked to the paper.
 - **Compare two tests on the map.** A line joins them and says whether they differ in measurement or in meaning. The panel lists where.
 - **Go to the data.** From a test, open the figure behind it. There, one decision per study changes the verdict: which parasites count, which native lineage is the yardstick, which plant response is measured.
-- **Studies compared.** One sentence per study and question. Open a row for the full answer, the authors' own reading and the sources.
-- **Hypothesis, Sources and method.** The expert counts behind the hypothesis, the reasons for choosing these studies, and the references.
+- **Compare the studies.** One sentence per study and question. Open a row for the full answer, the authors' own reading and the sources.
+- **Check the background.** The About view holds the expert counts behind the hypothesis, the reasons for choosing these studies, and the references.
 
 Links to passages use [text fragments](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments), so current browsers scroll to the sentence and highlight it. A view can be shared, for example [the main effect of herbivory](https://ines312692.github.io/ecoaire-enemy-release/?test=huang-main#evidence) or [two tests that differ in meaning](https://ines312692.github.io/ecoaire-enemy-release/?compare=sheath-home,huang-main#evidence).
 
@@ -102,6 +102,6 @@ Claude (Anthropic) was used throughout this project: to search for candidate pap
 
 ## Licence
 
-Code: MIT, see [LICENSE](LICENSE). Text and extracted data in `data/`: CC BY 4.0. Barlow: SIL Open Font License. The colours follow the public website of TIB. Its logo is not used, and this is not an official TIB publication. No figures from the papers are reproduced.
+Code: MIT, see [LICENSE](LICENSE). Text and extracted data in `data/`: CC BY 4.0. Barlow: SIL Open Font License. The red accent and slate follow the public website of TIB. Its logo is not used, and this is not an official TIB publication. No figures from the papers are reproduced.
 
 Ines Tmimi, December 2026

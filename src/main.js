@@ -16,15 +16,14 @@ function showView({ moveFocus = true } = {}) {
   const current = views.find((view) => `#${view.id}` === location.hash) ?? views[0];
   for (const view of views) view.hidden = view !== current;
 
-  const index = links.findIndex((link) => link.hash === `#${current.id}`);
-  links.forEach((link, i) => {
-    if (i === index) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  });
-  const next = links[(index + 1) % links.length];
-  const nextLink = mount('next-view');
-  nextLink.href = next.hash;
-  nextLink.textContent = `Next: ${next.textContent}`;
+  for (const link of links) {
+    const isCurrent = link.hash === `#${current.id}`;
+    if (!isCurrent) link.removeAttribute('aria-current');
+    else {
+      link.setAttribute('aria-current', 'page');
+      link.parentElement.scrollLeft = link.offsetLeft - link.parentElement.offsetLeft;
+    }
+  }
 
   if (moveFocus) {
     window.scrollTo(0, 0);

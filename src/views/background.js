@@ -1,9 +1,9 @@
 import { attachTooltip, h, s, valuesTable } from '../dom.js';
 
 const TALLY = [
-  ['supported', 'Supported', 'bar-supports'],
-  ['undecided', 'Undecided', 'bar-neutral'],
-  ['questioned', 'Questioned', 'bar-contradicts'],
+  ['supported', 'Supported', 'bar-supported'],
+  ['undecided', 'Undecided', 'bar-undecided'],
+  ['questioned', 'Questioned', 'bar-questioned'],
 ];
 
 function stackedBar(node) {
@@ -33,14 +33,14 @@ export function renderBackground(root, { hypothesis }) {
         h('p', {}, 'That is the wording used in the ', h('a', { href: network.url }, 'Hi Knowledge network'),
           '. It packs a chain of claims into one sentence. A species is moved, it leaves its enemies behind, it faces fewer of them than its new neighbours do, it suffers less, it grows better, and so it spreads.'),
         h('p', {}, 'The experts behind the network already separate two of these links. Their counts show why that matters: publications tend to support the claim that invaders are released, and tend to question the claim that release makes them perform better.')),
-      h('figure', { class: 'block' },
+      h('figure', {},
         h('figcaption', {}, 'What the publications in the network say'),
         h('ul', { class: 'legend' }, TALLY.map(([, label, className]) => h('li', {}, h('span', { class: `swatch ${className}` }), label))),
         network.nodes.map(stackedBar),
         valuesTable('Publications per node in the Hi Knowledge network', ['Node', 'Supported', 'Undecided', 'Questioned'],
           network.nodes.map((node) => [node.label, node.supported, node.undecided, node.questioned])))),
-    h('div', { class: 'block' },
-      h('h3', {}, 'Why these three studies'),
+    h('h2', {}, 'Why these three studies'),
+    h('div', { class: 'columns' },
       h('p', {}, 'The ', h('a', { href: sheet.url }, 'expert-annotated sheet'), ` behind the network holds ${sheet.annotations} annotated tests. Only ${sheet.freshwaterAnnotations} of them, from ${sheet.freshwaterPapers} papers, are freshwater. Of those, ${sheet.freshwaterInfestation} measure infestation, ${sheet.freshwaterPerformance} measure performance and none is an experiment.`),
       h('p', {}, `One study was therefore taken from the sheet as an expert-coded anchor, and two were chosen to reach the links it leaves thin. Both appeared after the sheet’s last literature search on ${sheet.lastSearch}. Each claim is tied to a published formal statement from `,
         h('a', { href: formalisation.url }, formalisation.label), '.')),
