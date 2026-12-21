@@ -1,0 +1,63 @@
+{
+  "sheath": {
+    "note": "x is species in the native range divided by studies (Table 1). y is read from the open circles in Figure 1, because the study counts in the table do not reproduce every plotted mean.",
+    "reported": {
+      "home": { "slope": 0.22, "ci": [-0.24, 0.67], "test": "sheath-home" },
+      "all": { "slope": 0.21, "ci": [-0.81, 1.22], "test": "sheath-all" }
+    },
+    "species": [
+      { "latin": "Silurus glanis", "common": "European catfish", "nativeSpecies": 54, "nativeStudies": 20, "sharedSpecies": 6, "allSpecies": 7, "home": 1.0, "all": 1.17 },
+      { "latin": "Lepomis gibbosus", "common": "Pumpkinseed", "nativeSpecies": 34, "nativeStudies": 10, "sharedSpecies": 3, "allSpecies": 7, "home": 0.75, "all": 1.75 },
+      { "latin": "Pseudorasbora parva", "common": "Topmouth gudgeon", "nativeSpecies": 13, "nativeStudies": 10, "sharedSpecies": 0, "allSpecies": 2, "home": 0, "all": 0.5 },
+      { "latin": "Leucaspius delineatus", "common": "Sunbleak", "nativeSpecies": 11, "nativeStudies": 12, "sharedSpecies": 2, "allSpecies": 6, "home": 1.0, "all": 6.0, "outlier": true },
+      { "latin": "Ameiurus melas", "common": "Black bullhead", "nativeSpecies": 15, "nativeStudies": 25, "sharedSpecies": 0, "allSpecies": 2, "home": 0, "all": 2.0 },
+      { "latin": "Rhodeus amarus", "common": "Bitterling", "nativeSpecies": 42, "nativeStudies": 16, "sharedSpecies": 4, "allSpecies": 11, "home": 1.0, "all": 2.75 },
+      { "latin": "Pimephales promelas", "common": "Fathead minnow", "nativeSpecies": 19, "nativeStudies": 13, "sharedSpecies": 1, "allSpecies": 1, "home": 1.0, "all": 1.0 }
+    ]
+  },
+  "galipaud": {
+    "note": "Prevalence and abundance are read from the overall bars in Figures 2 and 3 (reading error about 0.3 points and 0.01 parasites). The size slope and its standard error are printed in Table 1.",
+    "invader": {
+      "id": "Gr", "name": "G. roeseli",
+      "prevalence": { "value": 11.4, "low": 10.2, "high": 12.7, "letters": "c" },
+      "abundance": { "value": 0.146, "low": 0.130, "high": 0.163, "letters": "cd" },
+      "mortality": { "value": 0.35, "se": 0.06, "signal": false }
+    },
+    "lineages": [
+      { "id": "Gf-I", "prevalence": { "value": 12.6, "low": 11.2, "high": 14.0, "letters": "cd" }, "abundance": { "value": 0.224, "low": 0.192, "high": 0.256, "letters": "c" }, "mortality": { "value": -0.17, "se": 0.13, "signal": true } },
+      { "id": "Gf-II", "prevalence": { "value": 18.3, "low": 16.0, "high": 20.7, "letters": "b" }, "abundance": { "value": 0.333, "low": 0.280, "high": 0.387, "letters": "b" }, "mortality": { "value": -0.04, "se": 0.10, "signal": true } },
+      { "id": "Gf-III", "prevalence": { "value": 19.2, "low": 17.3, "high": 21.1, "letters": "a" }, "abundance": { "value": 0.456, "low": 0.394, "high": 0.517, "letters": "a" }, "mortality": { "value": 0.34, "se": 0.05, "signal": false } },
+      { "id": "Gf-VI", "prevalence": { "value": 16.4, "low": 12.5, "high": 20.7, "letters": "b" }, "abundance": { "value": 0.289, "low": 0.211, "high": 0.381, "letters": "b" }, "mortality": { "value": -0.51, "se": 0.18, "signal": true } },
+      { "id": "Gf-VII", "prevalence": { "value": 5.3, "low": 3.2, "high": 7.5, "letters": "d" }, "abundance": { "value": 0.061, "low": 0.035, "high": 0.089, "letters": "d" }, "mortality": { "value": 0.07, "se": 0.34, "signal": true, "weak": true } },
+      { "id": "Gf-VIII", "prevalence": { "value": 23.9, "low": 12.9, "high": 37.0, "letters": "b" }, "abundance": { "value": 0.437, "low": 0.174, "high": 0.719, "letters": "b" }, "mortality": { "value": 0.92, "se": 0.37, "signal": false } },
+      { "id": "Gp-D", "prevalence": { "value": 2.5, "low": 1.7, "high": 3.3, "letters": "e" }, "abundance": { "value": 0.039, "low": 0.020, "high": 0.056, "letters": "e" }, "mortality": { "value": -0.15, "se": 0.16, "signal": true, "weak": true } }
+    ]
+  },
+  "huang": {
+    "note": "F and P are printed in Table 1. Partial eta squared is derived here as F / (F + 96), with 96 = 112 pails minus 16 treatment means.",
+    "errorDf": 96,
+    "outcomes": [
+      { "id": "total", "label": "Total biomass" },
+      { "id": "shoot", "label": "Shoot biomass" },
+      { "id": "root", "label": "Root biomass" },
+      { "id": "rmf", "label": "Root mass fraction" }
+    ],
+    "terms": [
+      { "term": ["Herbivory"], "total": [0.87, 0.352], "shoot": [1.03, 0.313], "root": [0.028, 0.867], "rmf": [1.75, 0.188] },
+      { "term": ["Nutrients"], "total": [1.62, 0.207], "shoot": [2.34, 0.129], "root": [0.010, 0.921], "rmf": [4.40, 0.038] },
+      { "term": ["Density"], "total": [247.29, 0.001], "shoot": [239.95, 0.001], "root": [177.39, 0.001], "rmf": [0.74, 0.393] },
+      { "term": ["Competition"], "total": [6.82, 0.010], "shoot": [5.18, 0.025], "root": [13.37, 0.001], "rmf": [4.25, 0.042] },
+      { "term": ["Herbivory", "Nutrients"], "total": [0.007, 0.934], "shoot": [0.02, 0.887], "root": [0.16, 0.689], "rmf": [0.54, 0.466] },
+      { "term": ["Herbivory", "Density"], "total": [0.023, 0.880], "shoot": [0.02, 0.894], "root": [0.015, 0.904], "rmf": [0.26, 0.613] },
+      { "term": ["Nutrients", "Density"], "total": [0.43, 0.513], "shoot": [0.25, 0.616], "root": [1.48, 0.225], "rmf": [3.06, 0.083] },
+      { "term": ["Herbivory", "Competition"], "total": [0.36, 0.552], "shoot": [0.44, 0.507], "root": [0.02, 0.893], "rmf": [0.53, 0.469] },
+      { "term": ["Nutrients", "Competition"], "total": [2.46, 0.120], "shoot": [2.02, 0.158], "root": [3.20, 0.077], "rmf": [0.01, 0.925] },
+      { "term": ["Density", "Competition"], "total": [0.012, 0.898], "shoot": [0.07, 0.794], "root": [0.57, 0.449], "rmf": [1.00, 0.320] },
+      { "term": ["Herbivory", "Nutrients", "Density"], "total": [0.49, 0.484], "shoot": [0.37, 0.546], "root": [1.04, 0.309], "rmf": [0.34, 0.557] },
+      { "term": ["Herbivory", "Nutrients", "Competition"], "total": [0.03, 0.855], "shoot": [0.03, 0.858], "root": [0.01, 0.921], "rmf": [0.11, 0.738] },
+      { "term": ["Herbivory", "Density", "Competition"], "total": [0.46, 0.501], "shoot": [0.59, 0.443], "root": [0.07, 0.795], "rmf": [0.34, 0.563] },
+      { "term": ["Nutrients", "Density", "Competition"], "total": [0.95, 0.332], "shoot": [0.75, 0.388], "root": [2.11, 0.149], "rmf": [1.57, 0.213] },
+      { "term": ["Herbivory", "Nutrients", "Density", "Competition"], "total": [5.03, 0.027], "shoot": [4.67, 0.033], "root": [3.32, 0.071], "rmf": [0.56, 0.456] }
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "verdicts": {
+    "supports": { "label": "Supports", "rule": "A significant difference in the direction the claim predicts." },
+    "neutral": { "label": "Neutral", "rule": "No significant difference was found. This is not proof that none exists." },
+    "contradicts": { "label": "Contradicts", "rule": "A significant difference in the opposite direction." }
+  },
+  "facets": {
+    "claim": { "kind": "meaning", "label": "Claim under test" },
+    "baseline": { "kind": "meaning", "label": "Compared with" },
+    "enemies": { "kind": "meaning", "label": "Enemies that count" },
+    "metric": { "kind": "measurement", "label": "Quantity measured" },
+    "unit": { "kind": "measurement", "label": "Unit of comparison" },
+    "design": { "kind": "measurement", "label": "Design" }
+  },
+  "values": {
+    "home-range": "The same species in its native range",
+    "natives": "Native species in the same waters",
+    "no-enemy": "The same invader without the enemy",
+    "home-enemies": "Only parasites it had in its native range",
+    "any-enemies": "Whatever parasites it carries now",
+    "resident-enemy": "A resident generalist grazer",
+    "richness": "Number of parasite species per population",
+    "richness-specialist": "Number of specialist parasite species per population",
+    "prevalence": "Share of hosts infected",
+    "abundance": "Parasites per host",
+    "mortality": "Parasite load across host body size",
+    "biomass": "Dry biomass of the invader",
+    "share": "Invader’s share of shoot biomass",
+    "fish-population": "Fish species, averaged over populations",
+    "lineage": "Host lineage, averaged over rivers",
+    "pail": "Planted pail",
+    "survey-literature": "Field survey set against literature",
+    "survey": "Field survey",
+    "experiment": "Factorial experiment"
+  },
+  "tests": [
+    {
+      "id": "sheath-home",
+      "study": "sheath",
+      "figure": "home",
+      "name": "Original parasites lost",
+      "outcomes": [{ "verdict": "supports", "n": 1 }],
+      "facets": { "claim": "loss", "baseline": "home-range", "enemies": "home-enemies", "metric": "richness", "unit": "fish-population", "design": "survey-literature" },
+      "H": "Fishes should have fewer of their native-range parasites after introduction.",
+      "O": "Regression of parasites per population in England and Wales on parasites per population at home, counting only parasites known from the native range. Equal numbers would give a slope of 1.",
+      "C": "Seven introduced fish species, each compared with itself across two ranges.",
+      "E": "The slope is 0.22 (95% CI −0.24 to 0.67), clearly below 1. Only 8.5% of native-range parasite species were recorded in both ranges.",
+      "src": { "H": ["sheath-intro-aims"], "O": ["sheath-meth-slope"], "C": ["sheath-meth-species", "sheath-tab1"], "E": ["sheath-res-slope", "sheath-fig1", "sheath-tab1"] },
+      "caveat": "Counting only original parasites cannot detect replacements. A fish that swapped ten old parasites for ten new ones would still score as released."
+    },
+    {
+      "id": "sheath-specialists",
+      "study": "sheath",
+      "name": "Original specialists lost",
+      "outcomes": [{ "verdict": "supports", "n": 1 }],
+      "facets": { "claim": "loss", "baseline": "home-range", "enemies": "home-enemies", "metric": "richness-specialist", "unit": "fish-population", "design": "survey-literature" },
+      "H": "Host-specific parasites should be the ones most easily lost.",
+      "O": "Mann–Whitney U test on specialist parasite species per population, native range against introduced range.",
+      "C": "The same seven fish species. Specialists are parasites the literature describes as highly host specific.",
+      "E": "Significantly fewer specialists after introduction (Z = −2.86, P < 0.01). Generalist, internal and external parasites did not differ (P > 0.05).",
+      "src": { "H": ["sheath-intro-aims"], "O": ["sheath-res-specialist"], "C": ["sheath-intro-aims", "sheath-tab1"], "E": ["sheath-res-specialist"] },
+      "caveat": "The non-significant generalist result matters as much: release was selective."
+    },
+    {
+      "id": "sheath-all",
+      "study": "sheath",
+      "figure": "all",
+      "name": "Old and new parasites",
+      "outcomes": [{ "verdict": "neutral", "n": 1 }],
+      "facets": { "claim": "loss", "baseline": "home-range", "enemies": "any-enemies", "metric": "richness", "unit": "fish-population", "design": "survey-literature" },
+      "H": "Introduced fishes should carry fewer parasites in total than at home.",
+      "O": "The same regression, now counting every parasite found on the introduced fish, wherever it came from.",
+      "C": "The same fishes, with sunbleak left out as an extreme outlier at 6.0 parasites per population.",
+      "E": "The slope is 0.21 (95% CI −0.81 to 1.22). It cannot be told apart from 1, nor from 0. Newly acquired parasites blur the loss.",
+      "src": { "H": ["sheath-intro-aims"], "O": ["sheath-meth-slope"], "C": ["sheath-res-all", "sheath-tab2"], "E": ["sheath-res-all", "sheath-fig1"] },
+      "caveat": "The interval is wide and only six species remain. The authors themselves warn of low statistical power."
+    },
+    {
+      "id": "sheath-natives",
+      "study": "sheath",
+      "name": "Parasites against native fish",
+      "outcomes": [{ "verdict": "neutral", "n": 1 }],
+      "facets": { "claim": "relative", "baseline": "natives", "enemies": "any-enemies", "metric": "richness", "unit": "fish-population", "design": "survey" },
+      "H": "Introduced fishes should carry fewer parasites than the native fishes around them.",
+      "O": "Regression of parasites per population in non-native fish on those in native fish of the same community.",
+      "C": "Five of the seven non-native species had native neighbours to compare with.",
+      "E": "The slope is 0.51 (P = 0.51, 95% CI −2.56 to 3.58). No difference between native and non-native fish was detected.",
+      "src": { "H": ["sheath-intro-aims"], "O": ["sheath-meth-slope"], "C": ["sheath-tab3", "sheath-res-natives"], "E": ["sheath-res-natives", "sheath-fig2"] },
+      "caveat": "Five points and an interval more than six units wide. This is absence of evidence, not evidence of absence."
+    },
+    {
+      "id": "galipaud-prevalence",
+      "study": "galipaud",
+      "figure": "prevalence",
+      "name": "Share of hosts infected",
+      "outcomes": [
+        { "verdict": "supports", "n": 4, "label": "Lower than in Gf-II, Gf-III, Gf-VI and Gf-VIII" },
+        { "verdict": "neutral", "n": 1, "label": "Similar to Gf-I" },
+        { "verdict": "contradicts", "n": 2, "label": "Higher than in Gf-VII and Gp-D" }
+      ],
+      "facets": { "claim": "relative", "baseline": "natives", "enemies": "any-enemies", "metric": "prevalence", "unit": "lineage", "design": "survey" },
+      "H": "A smaller share of invaders than of natives should be infected.",
+      "O": "Percentage of dissected animals carrying at least one acanthocephalan larva, compared with a mixed model that treats river as a random effect.",
+      "C": "One invader against seven native lineages that cannot be told apart by eye, in 15 rivers.",
+      "E": "Prevalence differs among lineages (χ² = 403.8, df = 7, P < 0.001). The invader sits in the middle of the native range, so the verdict follows the lineage chosen.",
+      "src": { "H": ["galipaud-intro-hyp"], "O": ["galipaud-meth-prev"], "C": ["galipaud-meth-sites"], "E": ["galipaud-res-overall", "galipaud-res-less", "galipaud-res-more", "galipaud-fig2"] },
+      "caveat": "The text calls Gf-VII similar to the invader, but the letters in Figure 2 mark them as different. This app follows the figure."
+    },
+    {
+      "id": "galipaud-abundance",
+      "study": "galipaud",
+      "figure": "abundance",
+      "name": "Parasites per host",
+      "outcomes": [
+        { "verdict": "supports", "n": 4, "label": "Lower than in Gf-II, Gf-III, Gf-VI and Gf-VIII" },
+        { "verdict": "neutral", "n": 2, "label": "Similar to Gf-I and Gf-VII" },
+        { "verdict": "contradicts", "n": 1, "label": "Higher than in Gp-D" }
+      ],
+      "facets": { "claim": "relative", "baseline": "natives", "enemies": "any-enemies", "metric": "abundance", "unit": "lineage", "design": "survey" },
+      "H": "Invaders should carry fewer parasites each than natives do.",
+      "O": "Mean number of acanthocephalan larvae per dissected animal, infected or not.",
+      "C": "The same animals, lineages and rivers as for prevalence.",
+      "E": "Abundance differs among lineages (χ² = 885.2, df = 7, P < 0.001). Compared with prevalence, only the verdict against Gf-VII changes.",
+      "src": { "H": ["galipaud-intro-hyp"], "O": ["galipaud-meth-prev"], "C": ["galipaud-meth-sites"], "E": ["galipaud-res-overall", "galipaud-fig3"] },
+      "caveat": "Prevalence and abundance are two gauges of the same pressure. Where they disagree, the question has not changed, only the gauge."
+    },
+    {
+      "id": "galipaud-mortality",
+      "study": "galipaud",
+      "figure": "mortality",
+      "name": "Deaths caused by parasites",
+      "outcomes": [
+        { "verdict": "supports", "n": 5, "label": "Mortality signal in Gf-I, Gf-II, Gf-VI, Gf-VII and Gp-D, none in the invader" },
+        { "verdict": "neutral", "n": 2, "label": "No signal in Gf-III, Gf-VIII or the invader" }
+      ],
+      "facets": { "claim": "harm", "baseline": "natives", "enemies": "any-enemies", "metric": "mortality", "unit": "lineage", "design": "survey" },
+      "H": "Infected invaders should be less likely to die of their parasites than infected natives.",
+      "O": "Parasite load modelled as a curve over body size, a stand-in for age. A drop in the largest animals is read as death of the infected.",
+      "C": "The same animals. Load is pooled over three parasite species because many hosts carried more than one.",
+      "E": "The size curves differ among lineages (χ² = 105.8, df = 14, P < 0.001). In the invader, load keeps rising with size, as it does in two native lineages.",
+      "src": { "H": ["galipaud-intro-hyp"], "O": ["galipaud-meth-mort"], "C": ["galipaud-meth-prev"], "E": ["galipaud-res-curves", "galipaud-fig4", "galipaud-tab1"] },
+      "caveat": "Mortality is inferred, not observed. For Gf-VII and Gp-D, neither curve parameter in Table 1 differs significantly from zero, so their bell shape is weakly supported."
+    },
+    {
+      "id": "huang-main",
+      "study": "huang",
+      "figure": "total",
+      "name": "Growth without snails",
+      "outcomes": [{ "verdict": "neutral", "n": 1 }],
+      "facets": { "claim": "performance", "baseline": "no-enemy", "enemies": "resident-enemy", "metric": "biomass", "unit": "pail", "design": "experiment" },
+      "H": "The invader should build more biomass when no herbivore is present.",
+      "O": "Main effect of herbivory on total dry biomass in a general linear model.",
+      "C": "112 pails, half with two pond snails, averaged over nutrients, density and competition.",
+      "E": "No significant main effect on total biomass (F = 0.87, P = 0.352), on shoots (P = 0.313) or on roots (P = 0.867).",
+      "src": { "H": ["huang-intro-erh"], "O": ["huang-meth-glm"], "C": ["huang-meth-reps", "huang-meth-snails"], "E": ["huang-tab1"] },
+      "caveat": "The authors do not discuss this null result when they conclude that the data support enemy release."
+    },
+    {
+      "id": "huang-interaction",
+      "study": "huang",
+      "figure": "total",
+      "name": "Best growth is snail-free",
+      "outcomes": [{ "verdict": "supports", "n": 1 }],
+      "conditional": true,
+      "facets": { "claim": "performance", "baseline": "no-enemy", "enemies": "resident-enemy", "metric": "biomass", "unit": "pail", "design": "experiment" },
+      "H": "Absence of herbivory should help the invader, at least under some conditions.",
+      "O": "Four-way interaction of herbivory, nutrients, planting density and competition on total dry biomass.",
+      "C": "The gain appears at high density, low nutrients and without native competitors.",
+      "E": "The interaction is significant (F = 5.03, P = 0.027). Mean biomass was highest in one snail-free treatment and lowest in one treatment with snails.",
+      "src": { "H": ["huang-abs-support"], "O": ["huang-meth-glm"], "C": ["huang-res-max"], "E": ["huang-tab1", "huang-res-interaction", "huang-fig2"] },
+      "caveat": "Conditional support. No direct test of snails against no snails within that treatment is reported, and the two extremes differ in density and competition as well."
+    },
+    {
+      "id": "huang-share",
+      "study": "huang",
+      "name": "Share of the community",
+      "outcomes": [{ "verdict": "neutral", "n": 1 }],
+      "facets": { "claim": "performance", "baseline": "no-enemy", "enemies": "resident-enemy", "metric": "share", "unit": "pail", "design": "experiment" },
+      "H": "Without herbivores, the invader should take a larger share of the plant community.",
+      "O": "Main effect of herbivory on the invader’s share of shoot biomass per pail.",
+      "C": "Three native water plants grown together with the invader.",
+      "E": "No effect of herbivory (F = 0.11, P = 0.740). Planting density and nutrients had clear effects.",
+      "src": { "H": ["huang-intro-erh"], "O": ["huang-meth-glm"], "C": ["huang-meth-reps"], "E": ["huang-tab2", "huang-res-share"] },
+      "caveat": "This is the measure closest to competitive advantage, and it shows no sign of release."
+    }
+  ],
+  "pairs": [
+    { "label": "Two gauges, one claim", "a": "galipaud-prevalence", "b": "galipaud-abundance" },
+    { "label": "Fish and amphipods", "a": "sheath-natives", "b": "galipaud-prevalence" },
+    { "label": "Old enemies or all enemies", "a": "sheath-home", "b": "sheath-all" },
+    { "label": "Fewer enemies or less harm", "a": "galipaud-prevalence", "b": "galipaud-mortality" },
+    { "label": "Release or growth", "a": "sheath-home", "b": "huang-main" }
+  ]
+}

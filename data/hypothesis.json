@@ -1,0 +1,101 @@
+{
+  "name": "Enemy release hypothesis",
+  "network": {
+    "label": "Hi Knowledge, invasion biology hypothesis network",
+    "url": "https://v2020.hi-knowledge.org/invasion-biology/",
+    "definition": "The absence of enemies in the exotic range is a cause of invasion success.",
+    "nodes": [
+      { "id": "overall", "label": "Enemy release hypothesis, overall", "supported": 66, "undecided": 54, "questioned": 43 },
+      { "id": "released", "label": "Invaders are released from enemies", "supported": 67, "undecided": 38, "questioned": 35 },
+      { "id": "performance", "label": "Invaders perform better if released", "supported": 12, "undecided": 11, "questioned": 27 }
+    ]
+  },
+  "sheet": {
+    "label": "Expert-annotated sheet, Hi-K_Enemy_release.xlsx",
+    "url": "https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Enemy_release.xlsx",
+    "annotations": 248,
+    "freshwaterAnnotations": 19,
+    "freshwaterPapers": 14,
+    "freshwaterInfestation": 17,
+    "freshwaterPerformance": 2,
+    "freshwaterExperiments": 0,
+    "lastSearch": "15 November 2016"
+  },
+  "formalisation": {
+    "label": "Heger et al. 2024, Table 2",
+    "url": "https://doi.org/10.3897/rio.10.e107393"
+  },
+  "claims": [
+    {
+      "id": "loss",
+      "step": 1,
+      "short": "Enemies are left behind",
+      "long": "The invader has fewer enemies in its new range than in its native range.",
+      "answer": "One study tests this. Introduced fishes lost most of their original parasites. Once newly acquired parasites are counted, the loss is no longer clear.",
+      "formal": {
+        "subject": "number of enemies of invasive species in its non-native range",
+        "relation": "has smaller value than",
+        "object": "number of enemies of invasive species in its native range",
+        "type": "comparative",
+        "qid": "Q124288505"
+      }
+    },
+    {
+      "id": "relative",
+      "step": 2,
+      "short": "Fewer enemies than natives",
+      "long": "The invader carries fewer enemies than the native species it lives alongside.",
+      "answer": "Two studies test this. The fishes show no clear difference from their native neighbours. For the amphipod, the verdict depends on the native lineage it is compared with.",
+      "formal": {
+        "subject": "number of enemies of invasive species",
+        "relation": "has smaller value than",
+        "object": "number of enemies of native species",
+        "type": "comparative",
+        "qid": "Q118696022"
+      }
+    },
+    {
+      "id": "harm",
+      "step": 3,
+      "short": "Enemies do it less harm",
+      "long": "Once attacked, the invader suffers less than native species do.",
+      "answer": "One study tests this. The invasive amphipod shows no sign of dying from its parasites, while five of seven native lineages do. Death is inferred, not observed.",
+      "formal": {
+        "subject": "reduced per capita effect of enemies on species in the non-native range",
+        "relation": "increases",
+        "object": "population-level performance of non-native species",
+        "type": "causal",
+        "qid": "Q124251906",
+        "note": "Closest published variant. The study tests its first half, the reduced effect, and does not measure population-level performance."
+      }
+    },
+    {
+      "id": "performance",
+      "step": 4,
+      "short": "It performs better without them",
+      "long": "The invader grows more when its enemies are absent.",
+      "answer": "One study tests this. Leaving out snails made no difference to plant growth on average. Growth was highest in one snail-free treatment.",
+      "formal": {
+        "subject": "reduced pressure by enemies in the non-native range",
+        "relation": "increases",
+        "object": "performance of non-native species",
+        "type": "causal",
+        "qid": "Q124288510"
+      }
+    },
+    {
+      "id": "success",
+      "step": 5,
+      "short": "It invades successfully",
+      "long": "Reduced enemy pressure contributes to invasion success.",
+      "answer": "No study here tests this. The claim the hypothesis is known for stays open.",
+      "formal": {
+        "subject": "reduced pressure by enemies in the non-native range",
+        "relation": "contributes to",
+        "object": "invasion success",
+        "type": "causal",
+        "qid": "Q122204692"
+      }
+    }
+  ]
+}

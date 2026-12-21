@@ -1,0 +1,13 @@
+{
+  "name": "ecoaire-enemy-release",
+  "version": "1.0.0",
+  "private": true,
+  "description": "How three freshwater studies interpret, measure and test the enemy release hypothesis",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

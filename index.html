@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enemy release in fresh water: one hypothesis, three studies</title>
+  <meta name="description" content="An interactive comparison of how three freshwater studies interpret, measure and test the enemy release hypothesis.">
+  <meta name="author" content="Ines Tmimi">
+  <meta name="theme-color" content="#2b3c46">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="strip">
+    <div class="wrap">
+      <span>EcoAIRE screening task, Ref. 44/2026</span>
+      <span>Ines Tmimi</span>
+      <a href="https://github.com/ines312692/ecoaire-enemy-release">Code and data on GitHub</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="wordmark" href="#evidence">Enemy release <span>in fresh water</span></a>
+      <nav aria-label="Views">
+        <a href="#evidence">Evidence map</a>
+        <a href="#compare">Studies compared</a>
+        <a href="#data">Inside the data</a>
+        <a href="#meaning">Measurement or meaning</a>
+        <a href="#background">Hypothesis</a>
+        <a href="#sources">Sources and method</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="load-error" class="load-error wrap" role="alert" hidden></div>
+    <noscript><p class="load-error wrap">This application needs JavaScript. The extracted data can be read as JSON files in the repository.</p></noscript>
+
+    <section id="evidence" class="view" aria-labelledby="evidence-title">
+      <div class="evidence-layout" id="evidence-layout">
+        <div class="band">
+          <div class="wrap">
+            <div class="band-head">
+              <h1 id="evidence-title" tabindex="-1">Three studies of enemy release test four different claims</h1>
+              <p id="finding" aria-live="polite">The clearest support is for enemies being left behind. Whether that makes an invader do better is far less certain, and no study here measures whether it helps the species invade.</p>
+            </div>
+            <div id="map-view"></div>
+          </div>
+        </div>
+        <aside class="side-panel" id="side-panel" aria-label="Selected test" inert></aside>
+      </div>
+    </section>
+
+    <section id="compare" class="view" aria-labelledby="compare-title" hidden>
+      <div class="wrap">
+        <div class="view-head">
+          <h1 id="compare-title" tabindex="-1">The three studies compared</h1>
+          <p>The same four questions put to each paper. Open a row to read the full answers and to reach the passages, figures and tables behind them.</p>
+        </div>
+        <div id="compare-view"></div>
+      </div>
+    </section>
+
+    <section id="data" class="view" aria-labelledby="data-title" hidden>
+      <div class="wrap">
+        <div class="view-head">
+          <h1 id="data-title" tabindex="-1">Inside the data</h1>
+          <p>One decision per study shapes its verdict. Change the decision and watch the verdict respond.</p>
+        </div>
+        <div id="data-view"></div>
+      </div>
+    </section>
+
+    <section id="meaning" class="view" aria-labelledby="meaning-title" hidden>
+      <div class="wrap">
+        <div class="view-head">
+          <h1 id="meaning-title" tabindex="-1">Measurement or meaning?</h1>
+          <p>If a change of design changes <strong>which statement the data could prove wrong</strong>, it is a difference in meaning. If it only changes <strong>how well the same statement is estimated</strong>, it is a difference in measurement.</p>
+        </div>
+        <div id="meaning-view"></div>
+
+        <h2>What follows for these studies</h2>
+        <div class="columns">
+          <div class="block">
+            <h3>Differences in measurement</h3>
+            <ul>
+              <li>Species richness, prevalence and abundance are three gauges of infection. In the amphipods, moving from prevalence to abundance changes the verdict for one lineage of seven.</li>
+              <li>Values for the fishes at home come from published literature, while the values abroad come mostly from one survey programme. This affects precision, not the question.</li>
+              <li>Total biomass and shoot biomass are two gauges of plant growth, and they give the same answer.</li>
+            </ul>
+          </div>
+          <div class="block">
+            <h3>Differences in meaning</h3>
+            <ul>
+              <li>The baseline changes the claim. “Fewer enemies than at home” and “fewer enemies than the neighbours” can be true or false independently.</li>
+              <li>“Enemies” changes too. Sheath et al. count parasites lost from home, Galipaud et al. count local parasites, and Huang et al. add a snail native to the invaded region.</li>
+              <li>Having few enemies, suffering little from them and growing better without them are successive links. Evidence for one is not evidence for the next.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="background" class="view" aria-labelledby="background-title" hidden>
+      <div class="wrap">
+        <div class="view-head">
+          <h1 id="background-title" tabindex="-1">One sentence, several claims</h1>
+          <p>What the hypothesis says, what experts have made of it, and why these three studies were chosen.</p>
+        </div>
+        <div id="background-view"></div>
+      </div>
+    </section>
+
+    <section id="sources" class="view" aria-labelledby="sources-title" hidden>
+      <div class="wrap">
+        <div class="view-head">
+          <h1 id="sources-title" tabindex="-1">Sources and method</h1>
+        </div>
+        <div id="sources-view"></div>
+        <div class="columns">
+          <div class="block">
+            <h3>How verdicts were assigned</h3>
+            <p>Verdicts follow the reported statistics, not the authors’ conclusions. A significant difference in the predicted direction supports the claim, one in the opposite direction contradicts it, and anything else is neutral. The authors’ own reading is shown under Evidence in the comparison of the studies, so that the two can be compared.</p>
+            <p>Symbols are not votes. The seven comparisons in the amphipod study share the same invader and the same rivers.</p>
+          </div>
+          <div class="block">
+            <h3>Points to know when reading the papers</h3>
+            <ul>
+              <li>Sheath et al. pair R² = 0.51 with two different F values, in the text and in the caption of Figure 2. Only the slope and its interval are used here.</li>
+              <li>Galipaud et al. state that Table 1 shows differences in β1 below the diagonal. Their text only matches the numbers if β1 is above it, so the pairwise values are not used here.</li>
+              <li>Huang et al. give 150.74° E as the longitude of the site, which lies in the Pacific. The place name, Yueyang in Hunan, is used instead.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="files">Data files: <a href="data/hypothesis.json">hypothesis</a>, <a href="data/studies.json">studies and sources</a>, <a href="data/tests.json">tests</a>, <a href="data/figures.json">figure values</a>, <a href="data/hi-knowledge-freshwater.csv">freshwater rows of the Hi Knowledge sheet</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a id="next-view" href="#compare"></a>
+      <p>Candidate submission for EcoAIRE, Ref. 44/2026. Not an official TIB publication.</p>
+    </div>
+  </footer>
+</body>
+</html>
