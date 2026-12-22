@@ -73,7 +73,7 @@ export function renderEvidence(root, data, { onShowData }) {
     const sameColumn = Math.abs(first.left - second.left) < 4;
     const bend = sameColumn ? 46 : Math.max(40, (second.left - first.right) / 2);
     const end = sameColumn ? { x: second.right, c: second.right + bend } : { x: second.left, c: second.left - bend };
-    const middle = { x: (first.right + 3 * (first.right + bend) + 3 * end.c + end.x) / 8, y: (first.y + second.y) / 2 };
+    const curve = [[first.right, first.y], [first.right + bend, first.y], [end.c, second.y], [end.x, second.y]];
 
     link.append(
       s('path', { d: `M${first.right} ${first.y}C${first.right + bend} ${first.y} ${end.c} ${second.y} ${end.x} ${second.y}` }),
@@ -83,9 +83,37 @@ export function renderEvidence(root, data, { onShowData }) {
     const relation = RELATIONS[compareTests(data.testById[state.a], data.testById[state.b], data.facets).relation];
     linkLabel.textContent = relation.label;
     linkLabel.className = `pair-label pair-label-${relation.kind}`;
-    linkLabel.style.left = `${sameColumn ? middle.x + 8 : middle.x}px`;
-    linkLabel.style.top = `${middle.y}px`;
-    linkLabel.style.transform = sameColumn ? 'translateY(-50%)' : 'translate(-50%, -50%)';
+    linkLabel.style.transform = 'none';
+    placeLabel(curve, sameColumn, frame);
+  }
+
+  /**
+   * Put the label on the line where it hides no other test. Points are tried
+   * from the middle of the curve outwards; the middle is kept if none is free.
+   */
+  function placeLabel(curve, sameColumn, frame) {
+    const { width, height } = linkLabel.getBoundingClientRect();
+    const obstacles = [...frameNode.querySelectorAll('.test, .not-tested')]
+      .filter((node) => node !== buttons.get(state.a) && node !== buttons.get(state.b))
+      .map((node) => node.getBoundingClientRect())
+      .map((rect) => ({ left: rect.left - frame.left, right: rect.right - frame.left, top: rect.top - frame.top, bottom: rect.bottom - frame.top }));
+    const at = (step, shift) => {
+      const [x, y] = pointOnCurve(curve, step);
+      const left = (sameColumn ? x + 8 : x - width / 2) + shift[0];
+      const top = y - height / 2 + shift[1];
+      return { left, top, right: left + width, bottom: top + height };
+    };
+    const gap = 4;
+    const overlap = (box) => obstacles.reduce((sum, rect) => sum
+      + Math.max(0, Math.min(box.right + gap, rect.right) - Math.max(box.left - gap, rect.left))
+      * Math.max(0, Math.min(box.bottom + gap, rect.bottom) - Math.max(box.top - gap, rect.top)), 0);
+    const steps = [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82];
+    const shifts = [[0, 0], [0, -height * 0.75], [0, height * 0.75], [-width * 0.35, 0], [width * 0.35, 0]];
+    const candidates = shifts.flatMap((shift) => steps.map((step) => at(step, shift)));
+    const box = candidates.find((candidate) => overlap(candidate) === 0)
+      ?? candidates.reduce((best, candidate) => (overlap(candidate) < overlap(best) ? candidate : best));
+    linkLabel.style.left = `${box.left}px`;
+    linkLabel.style.top = `${box.top}px`;
   }
 
   function render() {
@@ -101,7 +129,7 @@ export function renderEvidence(root, data, { onShowData }) {
     resetButton.hidden = !claim;
     compareButton.textContent = picking ? 'Cancel' : 'Compare two tests';
     if (picking) status.textContent = a ? `“${data.testById[a].name}” selected. Now select a second test.` : 'Select the first test on the map.';
-    else status.textContent = 'Select a claim to see what the studies found, or a test to read it.';
+    else status.textContent = 'Select a claim to see what the studies found, or a test to read its hypothesis, operationalization, context and evidence.';
     root.classList.toggle('is-picking', picking);
     root.classList.toggle('has-pair', Boolean(b));
 
@@ -190,4 +218,11 @@ export function renderEvidence(root, data, { onShowData }) {
   render();
 
   return { openTest, startCompare: () => startCompare(null) };
+}
+
+/** Point at step t (0 to 1) on a cubic Bézier curve given by four [x, y] points. */
+function pointOnCurve([p0, p1, p2, p3], t) {
+  const u = 1 - t;
+  const weights = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+  return [0, 1].map((axis) => weights.reduce((sum, w, i) => sum + w * [p0, p1, p2, p3][i][axis], 0));
 }

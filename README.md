@@ -27,7 +27,7 @@ The enemy release hypothesis says that the absence of enemies in the exotic rang
 - **Compare the studies.** One sentence per study and question. Open a row for the full answer, the authors' own reading and the sources.
 - **Check the background.** The About view holds the expert counts behind the hypothesis, the reasons for choosing these studies, and the references.
 
-Links to passages use [text fragments](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments), so current browsers scroll to the sentence and highlight it. A view can be shared, for example [the main effect of herbivory](https://ines312692.github.io/ecoaire-enemy-release/?test=huang-main#evidence) or [two tests that differ in meaning](https://ines312692.github.io/ecoaire-enemy-release/?compare=sheath-home,huang-main#evidence).
+Each source link names its section, figure or table. Links to passages also carry a [text fragment](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment/Text_fragments), so browsers that support it scroll to the sentence and highlight it; links to figures and tables open them directly. A view can be shared, for example [the main effect of herbivory](https://ines312692.github.io/ecoaire-enemy-release/?test=huang-main#evidence) or [two tests that differ in meaning](https://ines312692.github.io/ecoaire-enemy-release/?compare=sheath-home,huang-main#evidence).
 
 | | |
 |---|---|
@@ -65,10 +65,10 @@ data/hi-knowledge-freshwater.csv   the 19 freshwater rows of the annotated sheet
 tests/                   checks for the rules and for the extracted data
 ```
 
-The application is static and has no dependencies or build step. Fonts are served from the repository, so no request goes to a third party.
+The application is static: it has no runtime dependencies and no build step. Fonts are served from the repository, so no request goes to a third party.
 
 ```bash
-npm start    # serves the folder at http://localhost:3000
+npm start    # serves the folder at http://localhost:3000 (downloads the small `serve` package on first use)
 npm test     # runs the checks
 ```
 
@@ -102,6 +102,6 @@ This project was made with the assistance of Claude (Anthropic).
 
 ## Licence
 
-Code: MIT, see [LICENSE](LICENSE). Text and extracted data in `data/`: CC BY 4.0. Barlow: SIL Open Font License. The red accent and slate follow the public website of TIB. Its logo is not used, and this is not an official TIB publication. No figures from the papers are reproduced.
+Code: MIT, see [LICENSE](LICENSE). My own text and the structured summaries in `data/`: CC BY 4.0. Short quotations from the papers remain under each paper's licence (listed in the references). `data/hi-knowledge-freshwater.csv` reproduces 19 rows of the Hi Knowledge sheet for reference; it belongs to its authors, and the Hi Knowledge website states no licence. Barlow: SIL Open Font License. The red accent and slate follow the public website of TIB. Its logo is not used, and this is not an official TIB publication. No figures from the papers are reproduced.
 
 Ines Tmimi, December 2026
